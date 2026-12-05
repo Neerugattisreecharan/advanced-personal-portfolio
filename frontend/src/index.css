@@ -1,0 +1,26 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+}
+
+::selection {
+  background: #9562e8;
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090710;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #7044a8;
+  border-radius: 10px;
+}
