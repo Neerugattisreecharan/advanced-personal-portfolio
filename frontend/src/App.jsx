@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import {
   Mail,
   ArrowUpRight,
@@ -7,326 +8,289 @@ import {
   X,
   ExternalLink,
   ChevronDown,
-  BriefcaseBusiness
+  BriefcaseBusiness,
 } from "lucide-react";
-
-import { useState } from "react";
 import "./App.css";
+import profilePhoto from "./assets/images/charan-photo.PNG";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [projects, setProjects] = useState([]);
+const [projectsLoading, setProjectsLoading] = useState(true);
+const [projectsError, setProjectsError] = useState("");
+
+useEffect(() => {
+  const fetchProjects = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/projects");
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch projects");
+      }
+
+      const data = await response.json();
+      setProjects(data.projects || []);
+    } catch (error) {
+      console.error("Projects API Error:", error);
+      setProjectsError("Unable to load projects. Please try again later.");
+    } finally {
+      setProjectsLoading(false);
+    }
+  };
+
+  fetchProjects();
+}, []);
 
   const skills = [
-    "HTML", "CSS", "JavaScript", "React.js",
-    "Node.js", "Express.js", "MongoDB", "Python",
-    "C", "Git & GitHub"
-  ];
-
-  const projects = [
-    {
-      number: "01",
-      title: "Prompt Shield AI",
-      category: "AI / Full Stack Development",
-      description:
-        "An AI-powered platform designed to analyze prompts, identify security risks and optimize user prompts.",
-      tech: ["React", "Python", "FastAPI", "PostgreSQL"],
-      link: "https://github.com/Neerugattisreecharan/Prompt-shield-ai"
-    },
-    {
-      number: "02",
-      title: "AI Interview Assist",
-      category: "Artificial Intelligence",
-      description:
-        "An AI-based interview preparation project designed to help candidates improve their interview readiness.",
-      tech: ["Python", "AI", "Web Development"],
-      link: "#"
-    },
-    {
-      number: "03",
-      title: "Personal Portfolio",
-      category: "Full Stack Development",
-      description:
-        "A responsive personal portfolio showcasing my technical skills, projects and development journey.",
-      tech: ["React", "Node.js", "MongoDB"],
-      link: "#"
-    }
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React.js",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Python",
+    "C",
+    "Git & GitHub",
   ];
 
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <div className="portfolio">
-
+    <div className="app">
       {/* NAVBAR */}
-      <nav className="navbar">
-        <a href="#home" className="logo">
-          Charan<span>.</span>
+      <header className="navbar">
+        <a href="#home" className="logo" onClick={closeMenu}>
+          <span className="logo-bracket">{"<"}</span>
+          Charan
+          <span className="logo-bracket">{"/>"}</span>
         </a>
 
         <button
           className="menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
 
-        <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-          {["Home", "About", "Skills", "Projects", "Contact"].map(
-            (item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                onClick={closeMenu}
-              >
-                {item}
-              </a>
-            )
-          )}
-        </div>
+        <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
+          <a href="#home" onClick={closeMenu}>Home</a>
+          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#skills" onClick={closeMenu}>Skills</a>
+          <a href="#projects" onClick={closeMenu}>Projects</a>
+          <a href="#contact" onClick={closeMenu}>Contact</a>
+        </nav>
+      </header>
 
-        <a href="#contact" className="nav-button">
-          Let's Talk <ArrowUpRight size={16} />
-        </a>
-      </nav>
-
-      {/* HERO */}
-     
-<section className="hero section" id="home">
-
-  <div className="hero-content">
-
-    <div className="availability">
-      <span className="status-dot"></span>
-      Available for opportunities
-    </div>
-
-    <p className="hero-intro">HELLO, I'M</p>
-
-    <h1>
-      N. Sree <span>Charan.</span>
-    </h1>
-
-    <h2>
-      Aspiring Full Stack <br />
-      <span>Developer</span>
-    </h2>
-
-    <p className="hero-description">
-      I build modern web applications and explore
-      AI-powered solutions. Passionate about turning
-      ideas into meaningful digital experiences.
-    </p>
-
-    <div className="hero-buttons">
-      <a href="#projects" className="primary-btn">
-        Explore My Work <ArrowUpRight size={18} />
-      </a>
-
-      <a href="#contact" className="secondary-btn">
-        Contact Me
-      </a>
-    </div>
-
-    <div className="social-links">
-      <a href="https://github.com/Neerugattisreecharan">
-        <Code2 />
-      </a>
-
-      <a href="https://www.linkedin.com/">
-        <BriefcaseBusiness />
-      </a>
-
-      <a href="mailto:your-email@gmail.com">
-        <Mail />
-      </a>
-    </div>
-
-  </div>
-
-  <div className="hero-visual">
-
-    <div className="visual-glow"></div>
-
-    <div className="profile-card">
-
-      <div className="card-top">
-        <span></span>
-        <span></span>
-        <span></span>
-        <p>developer.js</p>
-      </div>
-
-      <div className="code-content">
-        <p><span className="purple">const</span> developer = {"{"}</p>
-        <p className="indent">name: <span className="green">"Charan"</span>,</p>
-        <p className="indent">role: <span className="green">"Full Stack Developer"</span>,</p>
-        <p className="indent">education: <span className="green">"B.Tech CSE (AI)"</span>,</p>
-        <p className="indent">passion: <span className="green">"Building Ideas"</span></p>
-        <p>{"}"}</p>
-      </div>
-
-      <div className="code-footer">
-        <Code2 size={15} />
-        <span>Always learning. Always building.</span>
-      </div>
-
-    </div>
-
-    <div className="floating-icon icon-one">
-      <Code2 />
-    </div>
-
-    <div className="floating-icon icon-two">
-      <Sparkles />
-    </div>
-
-  </div>
-
-  <a href="#about" className="scroll-down">
-    Scroll to explore <ChevronDown size={17} />
-  </a>
-
-</section>
-
-
-      {/* ABOUT */}
-      <section className="section about-section" id="about">
-        <p className="section-label">01 / ABOUT ME</p>
-        <h2 className="section-title">
-          Turning ideas into <span>digital reality.</span>
-        </h2>
-
-        <div className="about-grid">
-          <div>
-            <p className="about-text">
-              I'm N. Sree Charan, a B.Tech Computer Science
-              and Engineering student specializing in Artificial
-              Intelligence.
+      <main>
+        {/* HERO */}
+        <section className="hero section" id="home">
+          <div className="hero-content">
+            <p className="eyebrow">
+              <Sparkles size={16} />
+              Welcome to my portfolio
             </p>
 
-            <p className="about-text">
-              I enjoy developing web applications, exploring
-              artificial intelligence and learning new technologies.
-              My goal is to become a skilled full stack developer
-              who builds impactful products.
+            <h1>
+              Hi, I'm <span className="gradient-text">Sree Charan</span>
+            </h1>
+
+            <h2>Full Stack Developer</h2>
+
+            <p className="hero-description">
+              I build modern, responsive, and user-friendly web applications.
+              I enjoy turning creative ideas into practical digital
+              experiences using modern technologies.
             </p>
-          </div>
 
-          <div className="about-details">
-            <div className="detail-card">
-              <span>Education</span>
-              <h3>B.Tech CSE (AI)</h3>
-              <p>Aditya College of Engineering</p>
-            </div>
-
-            <div className="detail-card">
-              <span>Interests</span>
-              <h3>Web Development & AI</h3>
-              <p>Building practical applications</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SKILLS */}
-      <section className="section skills-section" id="skills">
-        <p className="section-label">02 / MY EXPERTISE</p>
-        <h2 className="section-title">
-          Technologies I <span>work with.</span>
-        </h2>
-
-        <p className="section-description">
-          Technologies and tools I am learning and using
-          to build my projects.
-        </p>
-
-        <div className="skills-grid">
-          {skills.map((skill, index) => (
-            <div className="skill-card" key={skill}>
-              <span className="skill-number">
-                0{index + 1}
-              </span>
-              <h3>{skill}</h3>
-              <ArrowUpRight size={18} />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* PROJECTS */}
-      <section className="section projects-section" id="projects">
-        <p className="section-label">03 / SELECTED WORK</p>
-        <h2 className="section-title">
-          Projects I've <span>built.</span>
-        </h2>
-
-        <div className="projects-grid">
-          {projects.map((project) => (
-            <article className="project-card" key={project.number}>
-              <div className="project-top">
-                <span>{project.number} / PROJECT</span>
-                <ExternalLink size={20} />
-              </div>
-
-              <p className="project-category">
-                {project.category}
-              </p>
-
-              <h3>{project.title}</h3>
-
-              <p className="project-description">
-                {project.description}
-              </p>
-
-              <div className="tech-stack">
-                {project.tech.map((tech) => (
-                  <span key={tech}>{tech}</span>
-                ))}
-              </div>
-
-              <a
-                href={project.link}
-                target={project.link === "#" ? undefined : "_blank"}
-                rel="noreferrer"
-                className="project-link"
-              >
-                View Project <ArrowUpRight size={17} />
+            <div className="hero-buttons">
+              <a href="#projects" className="primary-button">
+                View My Work <ArrowUpRight size={18} />
               </a>
-            </article>
-          ))}
-        </div>
-      </section>
 
-      {/* CONTACT */}
-      <section className="section contact-section" id="contact">
-        <p className="section-label">04 / GET IN TOUCH</p>
+              <a href="#contact" className="secondary-button">
+                Contact Me <Mail size={18} />
+              </a>
+            </div>
 
-        <h2 className="section-title">
-          Have an idea? <span>Let's connect.</span>
-        </h2>
+            <a href="#about" className="scroll-link">
+              Scroll to explore <ChevronDown size={18} />
+            </a>
+          </div>
 
-        <p className="section-description">
-          I'm always interested in discussing projects,
-          collaboration and new opportunities.
-        </p>
+          <div className="hero-visual">
+            <div className="profile-photo">
+              <img src={profilePhoto} alt="Sree Charan" />
+            </div>
 
-        <a href="mailto:charan@example.com" className="primary-btn">
-          Send Me an Email <Mail size={18} />
-        </a>
-      </section>
+            <div className="profile-card">
+              <div className="profile-card-header">
+                <span className="window-dot red"></span>
+                <span className="window-dot yellow"></span>
+                <span className="window-dot green"></span>
+              </div>
+
+              <div className="code-content">
+                <p><span className="code-purple">const</span> developer = {"{"}</p>
+                <p className="code-indent">
+                  name: <span className="code-green">"Sree Charan"</span>,
+                </p>
+                <p className="code-indent">
+                  role: <span className="code-green">"Full Stack Developer"</span>,
+                </p>
+                <p className="code-indent">
+                  passion: <span className="code-green">"Building for the web"</span>,
+                </p>
+                <p className="code-indent">
+                  learning: <span className="code-green">true</span>
+                </p>
+                <p>{"}"}</p>
+              </div>
+
+              <div className="code-card-footer">
+                <Code2 size={16} />
+                <span>Always learning. Always building.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <section className="section about-section" id="about">
+          <div className="section-heading">
+            <p className="eyebrow">Get to know me</p>
+            <h2>About <span className="gradient-text">Me</span></h2>
+          </div>
+
+          <div className="about-content">
+            <div className="about-icon">
+              <BriefcaseBusiness size={36} />
+            </div>
+
+            <div>
+              <h3>A developer who loves building things</h3>
+              <p>
+                I'm Sree Charan, a passionate developer interested in creating
+                modern web applications and solving real-world problems
+                through technology. I enjoy learning new tools, exploring
+                creative ideas, and continuously improving my development
+                skills.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* SKILLS */}
+        <section className="section skills-section" id="skills">
+          <div className="section-heading">
+            <p className="eyebrow">What I work with</p>
+            <h2>My <span className="gradient-text">Skills</span></h2>
+          </div>
+
+          <div className="skills-grid">
+            {skills.map((skill, index) => (
+              <div className="skill-card" key={skill}>
+                <Code2 size={20} />
+                <span>{skill}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* PROJECTS */}
+        <section className="section projects-section" id="projects">
+          <div className="section-heading">
+            <p className="eyebrow">Some things I've created</p>
+            <h2>Featured <span className="gradient-text">Projects</span></h2>
+          </div>
+
+          <div className="projects-grid">
+            {projectsLoading ? (
+              <p>Loading projects...</p>
+            ) : projectsError ? (
+              <p>{projectsError}</p>
+            ) : projects.length === 0 ? (
+              <p>No projects available yet.</p>
+            ) : (
+              projects.map((project) => {
+                const projectLink = project.githubLink || project.liveLink;
+
+                return (
+                  <article className="project-card" key={project._id}>
+                    <div className="project-card-top">
+                      <div className="project-icon">
+                        <Code2 size={24} />
+                      </div>
+
+                      {projectLink && (
+                        <a
+                          href={projectLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${project.title}`}
+                        >
+                          <ExternalLink size={20} />
+                        </a>
+                      )}
+                    </div>
+
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+
+                    <div className="project-tech">
+                      {(project.techStack || []).map((tech) => (
+                        <span key={tech}>{tech}</span>
+                      ))}
+                    </div>
+
+                    {projectLink && (
+                      <a
+                        href={projectLink}
+                        className="project-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        View Project <ArrowUpRight size={16} />
+                      </a>
+                    )}
+                  </article>
+                );
+              })
+            )}
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section className="section contact-section" id="contact">
+          <div className="section-heading">
+            <p className="eyebrow">Let's connect</p>
+            <h2>Get In <span className="gradient-text">Touch</span></h2>
+          </div>
+
+          <div className="contact-content">
+            <p>
+              Have a project idea, an opportunity, or just want to say hello?
+              I'd love to hear from you.
+            </p>
+
+            <a
+              href="mailto:your-email@example.com"
+              className="primary-button"
+            >
+              <Mail size={18} /> Send Me an Email
+            </a>
+          </div>
+        </section>
+      </main>
 
       {/* FOOTER */}
       <footer className="footer">
-        <a href="#home" className="logo">
-          Charan<span>.</span>
-        </a>
-
-        <p>Designed & Built by N. Sree Charan</p>
-
-        <p>© {new Date().getFullYear()} All rights reserved.</p>
+        <p>
+          © {new Date().getFullYear()} Sree Charan. Built with React.
+        </p>
       </footer>
-
     </div>
   );
 }
