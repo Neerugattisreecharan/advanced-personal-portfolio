@@ -696,3 +696,62 @@ button {
   color: #c7a9f7;
   background: #a77aff12;
 }
+
+/* CONTACT FORM */
+
+.contact-form {
+  width: 100%;
+  max-width: 600px;
+  margin: 30px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  font: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #a78bfa;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #a1a1aa;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form button {
+  border: none;
+  cursor: pointer;
+  justify-content: center;
+}
+
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact-success {
+  color: #4ade80;
+  text-align: center;
+}
+
+.contact-error {
+  color: #f87171;
+  text-align: center;
+}
