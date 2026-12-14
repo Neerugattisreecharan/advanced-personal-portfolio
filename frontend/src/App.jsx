@@ -40,7 +40,7 @@ function App() {
     const fetchProjects = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/projects"
+          "https://YOUR-RENDER-URL.onrender.com/api/projects"
         );
 
         if (!response.ok) {
@@ -99,7 +99,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/contact",
+        "https://YOUR-RENDER-URL.onrender.com/api/contact",
         {
           method: "POST",
           headers: {
